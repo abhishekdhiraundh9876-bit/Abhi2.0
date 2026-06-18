@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    
+    <!-- Google Fonts: Poppins (Headings) & Inter (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#3b82f6',
+                            indigo: '#6366f1',
+                            dark: '#0f172a',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background-color: #0f172a; /* Slate 900 */
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* Animated Gradient Background */
+        .bg-animated {
+            background: linear-gradient(-45deg, #0f172a, #1e1b4b, #0f172a, #172554);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Glassmorphism Cards */
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Text Gradients */
+        .text-gradient {
+            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Profile Image Blob */
+        .blob-shape {
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morph 8s ease-in-out infinite;
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.4);
+        }
+
+        @keyframes morph {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Custom Cursor (Advanced) */
+        @media (pointer: fine) {
+            body { cursor: none; }
+            .cursor-dot, .cursor-outline {
+                position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+                border-radius: 50%; z-index: 9999; pointer-events: none;
+            }
+            .cursor-dot { width: 8px; height: 8px; background: #3b82f6; transition: width 0.2s, height 0.2s; }
+            .cursor-outline { width: 40px; height: 40px; border: 2px solid rgba(99, 102, 241, 0.5); transition: width 0.2s, height 0.2s, background 0.2s; pointer-events: none; }
+            .cursor-hover .cursor-dot { width: 0; height: 0; }
+            .cursor-hover .cursor-outline { width: 50px; height: 50px; background: rgba(59, 130, 246, 0.2); border-color: transparent; }
+        }
+
+        /* Typing Effect */
+        .typing-caret { border-right: 3px solid #3b82f6; animation: blink 0.7s step-end infinite; }
+        @keyframes blink { 50% { border-color: transparent; } }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-indigo selection:text-white">
+
+    <!-- Custom Cursor UI -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Animated Background -->
+    <div class="bg-animated"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-4" id="navbar">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="glass rounded-full px-6 py-3 flex justify-between items-center shadow-lg">
+                <a href="#" class="font-display font-bold text-xl tracking-wide text-white">
+                    <span class="text-brand-blue">&lt;</span> Portfolio <span class="text-brand-blue">/&gt;</span>
+                </a>
+                
+                <!-- Desktop Nav -->
+                <div class="hidden md:flex gap-8 text-sm font-medium text-slate-300">
+                    <a href="#about" class="hover:text-white hover:text-brand-blue transition-colors">About</a>
+                    <a href="#experience" class="hover:text-white hover:text-brand-blue transition-colors">Experience</a>
+                    <a href="#projects" class="hover:text-white hover:text-brand-blue transition-colors">Projects</a>
+                </div>
+
+                <!-- Desktop CTA -->
+                <a href="#contact" class="hidden md:inline-block px-6 py-2 rounded-full bg-brand-blue hover:bg-blue-600 text-white font-medium text-sm transition-all duration-300 shadow-[0_0_15px_rgba(59,130,246,0.5)]">
+                    Contact Me
+                </a>
+
+                <!-- Mobile Menu Icon (Visual Only for HTML template) -->
+                <button class="md:hidden text-slate-300 text-xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 1. Hero Section -->
+        <section class="min-h-screen flex items-center pt-20 px-6">
+            <div class="max-w-6xl mx-auto w-full grid md:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="order-2 md:order-1 text-center md:text-left z-10 reveal">
+                    <p class="text-brand-blue font-semibold tracking-wide mb-2">Hello, World! I am</p>
+                    <h1 class="text-5xl md:text-7xl font-display font-bold tracking-tight mb-4 text-white">
+                        Abhishek <br class="hidden md:block"/> Kumar
+                    </h1>
+                    <h2 class="text-2xl md:text-3xl font-medium text-slate-400 mb-6 h-10">
+                        I'm a <span class="text-gradient font-bold" id="typing-text"></span><span class="typing-caret"></span>
+                    </h2>
+                    <p class="text-slate-400 text-lg max-w-lg mx-auto md:mx-0 mb-8 leading-relaxed">
+                        I design and code beautifully simple things, and I love what I do. Passionate about building excellent software that improves the lives of those around me.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start mb-8">
+                        <a href="#projects" class="px-8 py-3 rounded-full bg-brand-indigo hover:bg-indigo-500 text-white font-medium transition-all shadow-[0_0_20px_rgba(99,102,241,0.4)]">
+                            View My Work
+                        </a>
+                        
+                        <!-- 👇 APNA RESUME YAHAN ADD KAREIN 👇 -->
+                        <!-- Apna resume (PDF) same folder mein rakhein aur yahan uska naam likhein -->
+                        <!-- Jaise: href="mera-resume.pdf" -->
+                        <a href="Aarav_Resume.pdf" target="_blank" class="px-8 py-3 rounded-full border border-slate-600 hover:border-slate-400 text-white font-medium transition-all flex items-center gap-2 hover:-translate-y-1">
+                            <i class="fas fa-eye"></i> View Resume
+                        </a>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="flex gap-5 justify-center md:justify-start text-slate-400 text-2xl">
+                        <a href="https://github.com/abhishekdhiraundh9876-bit" target="_blank" class="hover:text-white hover:-translate-y-1 transition-all"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/abhishek-kumar-824522312/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BI5OWhc2eTTOBoaMTPiEm3w%3D%3D" target="_blank" class="hover:text-[#0a66c2] hover:-translate-y-1 transition-all"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://x.com/Abhiyadav3705" target="_blank" class="hover:text-[#1da1f2] hover:-translate-y-1 transition-all"><i class="fab fa-twitter"></i></a>
+                        <a href="https://instagram.com/abhiii.__.yadav" target="_blank" class="hover:text-[#E1306C] hover:-translate-y-1 transition-all"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/918757694576" target="_blank" class="hover:text-[#25D366] hover:-translate-y-1 transition-all"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Profile Image -->
+                <div class="order-1 md:order-2 flex justify-center md:justify-end reveal" style="transition-delay: 200ms;">
+                    <div class="w-64 h-64 md:w-80 md:h-80 bg-gradient-to-br from-brand-blue to-brand-indigo blob-shape flex items-center justify-center relative overflow-hidden border-4 border-slate-800 shadow-[0_0_20px_rgba(59,130,246,0.2)]">
+                        
+                        <!-- 👇 APNI PHOTO YAHAN ADD KAREIN 👇 -->
+                        <!-- Apni photo ko same folder mein rakhein aur src="" ke andar uska naam likhein -->
+                        <!-- Jaise: src="my-photo.jpg" ya src="profile.png" -->
+                        <img src="me.jpg.jpg" alt="Profile Photo" class="w-full h-full object-cover">
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW: Live Stats Counter Section -->
+        <section class="py-12 border-y border-slate-800 bg-slate-900/40 relative z-10 backdrop-blur-sm">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x-0 md:divide-x divide-slate-800/50">
+                    <div class="reveal">
+                        <div class="text-4xl font-display font-bold text-brand-blue mb-2"><span class="counter" data-target="15">0</span>+</div>
+                        <div class="text-sm font-medium text-slate-400 uppercase tracking-wider">Projects Built</div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 100ms;">
+                        <div class="text-4xl font-display font-bold text-brand-indigo mb-2"><span class="counter" data-target="5">0</span></div>
+                        <div class="text-sm font-medium text-slate-400 uppercase tracking-wider">Hackathons</div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 200ms;">
+                        <div class="text-4xl font-display font-bold text-purple-400 mb-2"><span class="counter" data-target="500">0</span>+</div>
+                        <div class="text-sm font-medium text-slate-400 uppercase tracking-wider">Coding Hours</div>
+                    </div>
+                    <div class="reveal" style="transition-delay: 300ms;">
+                        <div class="text-4xl font-display font-bold text-pink-400 mb-2"><span class="counter" data-target="120">0</span></div>
+                        <div class="text-sm font-medium text-slate-400 uppercase tracking-wider">Cups of Coffee</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. About & Skills Section -->
+        <section id="about" class="py-24 px-6 relative">
+            <div class="max-w-6xl mx-auto glass rounded-3xl p-8 md:p-12 shadow-2xl reveal">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <!-- About Text -->
+                    <div>
+                        <h2 class="text-3xl font-display font-bold mb-6 flex items-center gap-3">
+                            <i class="fas fa-user text-brand-blue"></i> About Me
+                        </h2>
+                        <p class="text-slate-400 leading-relaxed mb-4">
+                            Hi! I'm a self-taught web developer with a strong focus on creating interactive and responsive web experiences. My journey in coding started back in school, building small HTML pages, and now I build full-stack applications.
+                        </p>
+                        <p class="text-slate-400 leading-relaxed mb-6">
+                            When I'm not in front of a computer screen, I'm probably reading a book, playing chess, or exploring new technologies.
+                        </p>
+                        <ul class="space-y-2 text-slate-300">
+                            <li><span class="font-semibold text-white w-24 inline-block">Name:</span> Abhishek kumar</li>
+                            <li><span class="font-semibold text-white w-24 inline-block">Email:</span> abhishekdhiraundh9876@gmail.com</li>
+                            <li><span class="font-semibold text-white w-24 inline-block">Location:</span> India Bihar (Nawada)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Skills -->
+                    <div>
+                        <h2 class="text-3xl font-display font-bold mb-6 flex items-center gap-3">
+                            <i class="fas fa-code text-brand-blue"></i> My Skills
+                        </h2>
+                        <div class="space-y-5">
+                            <!-- Skill 1 -->
+                            <div>
+                                <div class="flex justify-between mb-1 text-sm font-medium">
+                                    <span>HTML / CSS / Tailwind</span>
+                                    <span>90%</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-blue-400 to-brand-blue h-2 rounded-full" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <!-- Skill 2 -->
+                            <div>
+                                <div class="flex justify-between mb-1 text-sm font-medium">
+                                    <span>JavaScript / React</span>
+                                    <span>85%</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-indigo-400 to-brand-indigo h-2 rounded-full" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <!-- Skill 3 -->
+                            <div>
+                                <div class="flex justify-between mb-1 text-sm font-medium">
+                                    <span>Node.js / Backend</span>
+                                    <span>70%</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-purple-400 to-purple-600 h-2 rounded-full" style="width: 70%"></div>
+                                </div>
+                            </div>
+                            <!-- Skill 4 -->
+                            <div>
+                                <div class="flex justify-between mb-1 text-sm font-medium">
+                                    <span>UI/UX Design</span>
+                                    <span>75%</span>
+                                </div>
+                                <div class="w-full bg-slate-700 rounded-full h-2">
+                                    <div class="bg-gradient-to-r from-pink-400 to-pink-600 h-2 rounded-full" style="width: 75%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Education & Experience Timeline -->
+        <section id="experience" class="py-24 px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="text-4xl font-display font-bold mb-4">Journey & <span class="text-gradient">Experience</span></h2>
+                    <p class="text-slate-400">My academic and professional path so far.</p>
+                </div>
+
+                <div class="relative border-l-2 border-slate-700 ml-3 md:ml-6 space-y-12">
+                    
+                    <!-- Timeline Item 1 -->
+                    <div class="relative pl-8 md:pl-10 reveal">
+                        <div class="absolute w-6 h-6 bg-brand-blue rounded-full -left-[13px] top-1 border-4 border-slate-900 shadow-[0_0_10px_rgba(59,130,246,0.8)]"></div>
+                        <div class="glass p-6 rounded-2xl hover:-translate-y-1 transition-transform border-l-4 border-l-brand-blue">
+                            <span class="text-sm font-bold text-brand-blue bg-blue-900/30 px-3 py-1 rounded-full mb-3 inline-block">2023 - Present</span>
+                            <h3 class="text-xl font-bold text-white mb-1">Frontend Web Developer</h3>
+                            <p class="text-slate-300 font-medium mb-3">Tech Student Club</p>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Leading the development of the college club's official website using React and Tailwind CSS. Organizing coding workshops for junior students.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 2 -->
+                    <div class="relative pl-8 md:pl-10 reveal" style="transition-delay: 100ms;">
+                        <div class="absolute w-6 h-6 bg-brand-indigo rounded-full -left-[13px] top-1 border-4 border-slate-900 shadow-[0_0_10px_rgba(99,102,241,0.8)]"></div>
+                        <div class="glass p-6 rounded-2xl hover:-translate-y-1 transition-transform border-l-4 border-l-brand-indigo">
+                            <span class="text-sm font-bold text-brand-indigo bg-indigo-900/30 px-3 py-1 rounded-full mb-3 inline-block">2022 - 2023</span>
+                            <h3 class="text-xl font-bold text-white mb-1">Freelance Web Designer</h3>
+                            <p class="text-slate-300 font-medium mb-3">Self-Employed</p>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Created modern, responsive landing pages for local small businesses. Gained experience in UI/UX principles and client communication.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Item 3 -->
+                    <div class="relative pl-8 md:pl-10 reveal" style="transition-delay: 200ms;">
+                        <div class="absolute w-6 h-6 bg-purple-500 rounded-full -left-[13px] top-1 border-4 border-slate-900 shadow-[0_0_10px_rgba(168,85,247,0.8)]"></div>
+                        <div class="glass p-6 rounded-2xl hover:-translate-y-1 transition-transform border-l-4 border-l-purple-500">
+                            <span class="text-sm font-bold text-purple-400 bg-purple-900/30 px-3 py-1 rounded-full mb-3 inline-block">2021 - Present</span>
+                            <h3 class="text-xl font-bold text-white mb-1">High School / College Education</h3>
+                            <p class="text-slate-300 font-medium mb-3">Gandhi Inter Collage nawada , G.o.v Degree Collage Ragjir</p>
+                            <p class="text-slate-400 text-sm leading-relaxed">
+                                Pursuing studies with a focus on Computer Science and Mathematics. Active participant in coding hackathons and science exhibitions.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Projects Section -->
+        <section id="projects" class="py-24 px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-10 reveal">
+                    <h2 class="text-4xl font-display font-bold mb-4">My <span class="text-gradient">Projects</span></h2>
+                    <p class="text-slate-400">Some things I've built recently.</p>
+                </div>
+
+                <!-- NEW: Project Filters -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+                    <button class="filter-btn active px-6 py-2 rounded-full border border-brand-blue bg-brand-blue/20 text-white font-medium transition-all shadow-[0_0_10px_rgba(59,130,246,0.3)]" data-filter="all">All Projects</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-slate-700 hover:border-brand-blue text-slate-400 hover:text-white transition-all" data-filter="web">Web Apps</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-slate-700 hover:border-brand-blue text-slate-400 hover:text-white transition-all" data-filter="game">Games</button>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Project Card 1 -->
+                    <div class="project-card glass rounded-2xl overflow-hidden group reveal cursor-pointer" data-category="web">
+                        <!-- Project Image -->
+                        <div class="h-48 bg-slate-800 relative overflow-hidden border-b border-slate-700">
+                            <!-- 👇 APNI PROJECT IMAGE YAHAN ADD KAREIN 👇 -->
+                            <!-- src="" ke andar apni photo ka naam likhein, jaise: src="project1.jpg" -->
+                            <img src="project.1.png" alt="Study Task Manager" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            
+                            <div class="absolute inset-0 bg-brand-blue/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-blue transition-colors">BCA Students Learning Platform</h3>
+                            <p class="text-slate-400 text-sm mb-4">
+                                A simple Todo application designed for students to track their assignments and exam dates.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">HTML</span>
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">CSS</span>
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">JavaScript</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="https://gdcabhibca.netlify.app/" target="_blank" class="text-sm font-bold text-slate-300 hover:text-white"><i class="fab fa-github mr-1"></i> Code</a>
+                                <a href="https://gdcabhibca.netlify.app/" target="_blank" class="text-sm font-bold text-brand-blue hover:text-blue-400"><i class="fas fa-external-link-alt mr-1"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 2 -->
+                    <div class="project-card glass rounded-2xl overflow-hidden group reveal cursor-pointer" data-category="web" style="transition-delay: 100ms;">
+                        <div class="h-48 bg-slate-800 relative overflow-hidden border-b border-slate-700">
+                            <!-- 👇 APNI PROJECT IMAGE YAHAN ADD KAREIN 👇 -->
+                            <img src="project.2.png" alt="Weather App" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            
+                            <div class="absolute inset-0 bg-brand-indigo/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-indigo transition-colors">General Competition Learning Platform</h3>
+                            <p class="text-slate-400 text-sm mb-4">
+                                Fetches real-time weather data using a public API. Features a clean, dynamic UI based on the forecast.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">HTML</span>
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">CSS</span>
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">JavaScript</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="https://github.com/yourusername/weather-app" target="_blank" class="text-sm font-bold text-slate-300 hover:text-white"><i class="fab fa-github mr-1"></i> Code</a>
+                                <a href="https://abhiibook.netlify.app/" target="_blank" class="text-sm font-bold text-brand-indigo hover:text-indigo-400"><i class="fas fa-external-link-alt mr-1"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 3 -->
+                    <div class="project-card glass rounded-2xl overflow-hidden group reveal cursor-pointer" data-category="game" style="transition-delay: 200ms;">
+                        <div class="h-48 bg-slate-800 relative overflow-hidden border-b border-slate-700">
+                            <!-- 👇 APNI PROJECT IMAGE YAHAN ADD KAREIN 👇 -->
+                            <img src="game.jpg.png" alt="Block blast game" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            
+                            <div class="absolute inset-0 bg-purple-500/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-purple-400 transition-colors">Block Blast Game</h3>
+                            <p class="text-slate-400 text-sm mb-4">
+                                A fun, interactive 2D web-based game built completely using vanilla JavaScript and HTML5 Canvas.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">Canvas</span>
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">Vanilla JS</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="" target="https://abhiblockblast.netlify.app/" class="text-sm font-bold text-slate-300 hover:text-white"><i class="fab fa-github mr-1"></i> Code</a>
+                                <a href="https://abhiblockblast.netlify.app/" target="_blank" class="text-sm font-bold text-purple-400 hover:text-purple-300"><i class="fas fa-external-link-alt mr-1"></i> Play Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 4 -->
+                    <div class="project-card glass rounded-2xl overflow-hidden group reveal cursor-pointer" data-category="web">
+                        <div class="h-48 bg-slate-800 relative overflow-hidden border-b border-slate-700">
+                            <!-- 👇 APNI PROJECT IMAGE YAHAN ADD KAREIN 👇 -->
+                            <img src="avscanner.jpg.png" alt="Smart Recipe Finder" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            
+                            <div class="absolute inset-0 bg-orange-500/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-orange-400 transition-colors">AV Scanner</h3>
+                            <p class="text-slate-400 text-sm mb-4">
+                                An application that work on the principal of scaning the file and chacking the file is vairus or not and also chackig the file is malwares or not and also chaking the file is trajans or not and also chackig the file is worm or not and also chacking the file is backdoors or not and also chacking the file is rootkits or not and also chacking the file is spyware or not and also chaking the file is adware or not and also chaking the file is ransomware or not and also chacking the file is keyloggers or not and also chacking the file is botnets or not and also chacking the file is cryptojackers or not and also chacking the file is scareware or not and also chacking the file is rogue security software or not and also chacking the file is fake antivirus or not and also chacking the file is fake spyware or not and also chacking the file is fake adware or not and also chacking the file is fake ransomware or not and also chacking the file is fake keyloggers or not and also chacking the file is fake botnets or not and also chacking the file is fake cryptojackers or not and also chacking the file is fake scareware or not and also chacking the file is fake rogue security software or not.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">JavaScript</span>
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">REST API</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="https://avscanner.netlify.app/" target="_blank" class="text-sm font-bold text-slate-300 hover:text-white"><i class="fab fa-github mr-1"></i> Code</a>
+                                <a href="https://avscanner.netlify.app/" target="_blank" class="text-sm font-bold text-orange-400 hover:text-orange-300"><i class="fas fa-external-link-alt mr-1"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 5 -->
+                    <div class="project-card glass rounded-2xl overflow-hidden group reveal cursor-pointer" data-category="game" style="transition-delay: 100ms;">
+                        <div class="h-48 bg-slate-800 relative overflow-hidden border-b border-slate-700">
+                            <!-- 👇 APNI PROJECT IMAGE YAHAN ADD KAREIN 👇 -->
+                            <img src="studytimer.jpg.png" alt="Space Explorer" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            
+                            <div class="absolute inset-0 bg-cyan-500/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">Explore Abhi Study timer</h3>
+                            <p class="text-slate-400 text-sm mb-4">
+                                Study timer one that helps students manage their study session using the pomodro technique. It features a sleek UI and customizable timer settings.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">HTML5 Canvas</span>
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">Physics Math</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="https://abhiibhaii.netlify.app/" target="_blank" class="text-sm font-bold text-slate-300 hover:text-white"><i class="fab fa-github mr-1"></i> Code</a>
+                                <a href="https://abhiibhaii.netlify.app/" target="_blank" class="text-sm font-bold text-cyan-400 hover:text-cyan-300"><i class="fas fa-external-link-alt mr-1"></i> Play Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Card 6 -->
+                    <div class="project-card glass rounded-2xl overflow-hidden group reveal cursor-pointer" data-category="web" style="transition-delay: 200ms;">
+                        <div class="h-48 bg-slate-800 relative overflow-hidden border-b border-slate-700">
+                            <!-- 👇 APNI PROJECT IMAGE YAHAN ADD KAREIN 👇 -->
+                            <img src="invn.jpg.png" alt="E-Commerce Store" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                            
+                            <div class="absolute inset-0 bg-emerald-500/20 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2 group-hover:text-emerald-400 transition-colors">Village Education campaning </h3>
+                            <p class="text-slate-400 text-sm mb-4">
+                                Village education campaning website for vidyarthi prsad dhiraundh students of our village. It provides information about the campaign, upcoming events, and a contact from for volunteers to sign up.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">React</span>
+                                <span class="text-xs font-semibold px-2 py-1 rounded bg-slate-800 text-slate-300">Tailwind CSS</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="https://vidyarthiparisaddhiraundh.netlify.app/" target="_blank" class="text-sm font-bold text-slate-300 hover:text-white"><i class="fab fa-github mr-1"></i> Code</a>
+                                <a href="https://vidyarthiparisaddhiraundh.netlify.app/" target="_blank" class="text-sm font-bold text-emerald-400 hover:text-emerald-300"><i class="fas fa-external-link-alt mr-1"></i> Live Demo</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Section -->
+        <section id="contact" class="py-24 px-6">
+            <div class="max-w-4xl mx-auto glass rounded-3xl p-8 md:p-16 relative overflow-hidden reveal">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-display font-bold mb-4">Get In <span class="text-gradient">Touch</span></h2>
+                    <p class="text-slate-400">My inbox is always open. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+                </div>
+                
+                <!-- Form action updated to sendWhatsApp -->
+                <form class="space-y-6" onsubmit="sendWhatsApp(event)">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Name</label>
+                            <input type="text" id="sender-name" required class="w-full bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-2">Email</label>
+                            <input type="email" id="sender-email" required class="w-full bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all" placeholder="hello@example.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-300 mb-2">Message</label>
+                        <textarea id="sender-message" required rows="4" class="w-full bg-slate-800/50 border border-slate-600 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all resize-none" placeholder="Write your message here..."></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="px-10 py-4 rounded-full bg-brand-blue hover:bg-blue-600 text-white font-bold transition-all shadow-[0_0_15px_rgba(59,130,246,0.4)]">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Message
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-sm text-slate-500 border-t border-slate-800 mt-10">
+        <p>Designed & Built by Abhishek Kumar © 2026</p>
+        <div class="flex justify-center gap-4 mt-4 text-lg">
+            <a href="https://github.com/abhishekdhiraundh9876-bit" target="_blank" class="hover:text-white transition-colors"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/abhishek-kumar-824522312/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BI5OWhc2eTTOBoaMTPiEm3w%3D%3D" target="_blank" class="hover:text-[#0a66c2] transition-colors"><i class="fab fa-linkedin"></i></a>
+            <a href="https://x.com/Abhiyadav3705" target="_blank" class="hover:text-[#1da1f2] transition-colors"><i class="fab fa-twitter"></i></a>
+            <a href="https://instagram.com/abhiii.__.yadav" target="_blank" class="hover:text-[#E1306C] transition-colors"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/918757694576" target="_blank" class="hover:text-[#25D366] transition-colors"><i class="fab fa-whatsapp"></i></a>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Animations -->
+    <script>
+        // 1. Scroll Reveal Animation Logic
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15, // Trigger when 15% of the element is visible
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                }
+                entry.target.classList.add('active');
+                // observer.unobserve(entry.target); // Uncomment to animate only once
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => {
+            revealOnScroll.observe(el);
+        });
+
+        // 2. Navbar Background Blur on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-slate-900/80', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('bg-slate-900/80', 'backdrop-blur-md', 'shadow-lg');
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        // 3. Custom Cursor Logic (Advanced)
+        if (window.matchMedia("(pointer: fine)").matches) {
+            const cursorDot = document.querySelector('.cursor-dot');
+            const cursorOutline = document.querySelector('.cursor-outline');
+            
+            window.addEventListener('mousemove', (e) => {
+                const posX = e.clientX;
+                const posY = e.clientY;
+                
+                cursorDot.style.left = `${posX}px`;
+                cursorDot.style.top = `${posY}px`;
+                
+                // Animate outline for smooth trailing effect
+                cursorOutline.animate({
+                    left: `${posX}px`,
+                    top: `${posY}px`
+                }, { duration: 150, fill: "forwards" });
+            });
+
+            // Hover effect on links and buttons
+            document.querySelectorAll('a, button, .cursor-pointer').forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+            });
+        }
+
+        // 4. Dynamic Typing Effect Logic
+        const textArray = ["Frontend Developer", "Web Designer", "Tech Enthusiast"];
+        const typingDelay = 100;
+        const erasingDelay = 50;
+        const newTextDelay = 2000;
+        let textArrayIndex = 0;
+        let charIndex = 0;
+        const typedTextSpan = document.getElementById("typing-text");
+
+        function type() {
+            if (charIndex < textArray[textArrayIndex].length) {
+                typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, typingDelay);
+            } else {
+                setTimeout(erase, newTextDelay);
+            }
+        }
+
+        function erase() {
+            if (charIndex > 0) {
+                typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(erase, erasingDelay);
+            } else {
+                textArrayIndex++;
+                if (textArrayIndex >= textArray.length) textArrayIndex = 0;
+                setTimeout(type, typingDelay + 500);
+            }
+        }
+        
+        if (typedTextSpan) setTimeout(type, newTextDelay + 250);
+
+        // 5. Live Stats Counter Logic
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    const duration = 2000; 
+                    const increment = target / (duration / 16); 
+                    
+                    let current = 0;
+                    const updateCounter = () => {
+                        current += increment;
+                        if (current < target) {
+                            counter.innerText = Math.ceil(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            counter.innerText = target;
+                        }
+                    };
+                    updateCounter();
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        counters.forEach(counter => counterObserver.observe(counter));
+
+        // 6. Project Filtering Logic
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active styling from all
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-brand-blue/20', 'border-brand-blue', 'text-white', 'shadow-[0_0_10px_rgba(59,130,246,0.3)]');
+                    b.classList.add('border-slate-700', 'text-slate-400');
+                });
+                
+                // Add active styling to clicked button
+                btn.classList.add('bg-brand-blue/20', 'border-brand-blue', 'text-white', 'shadow-[0_0_10px_rgba(59,130,246,0.3)]');
+                btn.classList.remove('border-slate-700', 'text-slate-400');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 7. Send WhatsApp Message Logic
+        function sendWhatsApp(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('sender-name').value;
+            const email = document.getElementById('sender-email').value;
+            const message = document.getElementById('sender-message').value;
+            
+            // 👇 APNA WHATSAPP NUMBER YAHAN DAALEIN 👇 
+            // (Country code 91 ke sath, bina '+' ya kisi space ke)
+            const myWhatsAppNumber = "918757694576"; 
+            
+            // WhatsApp par bhejne ke liye message ka format
+            const whatsappMessage = `Hello Abhi!\n\nNew message from Portfolio:\n*Name:* ${name}\n*Email:* ${email}\n*Message:* ${message}`;
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            
+            // WhatsApp link open karega pre-filled data ke sath naye tab mein
+            window.open(`https://wa.me/${myWhatsAppNumber}?text=${encodedMessage}`, '_blank');
+            
+            // Form clear kar dega message bhejte hi
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
